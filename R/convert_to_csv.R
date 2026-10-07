@@ -187,7 +187,7 @@ excel_data$`1.12` <- excel_data_raw$`1.12` %>%
 
 ## 1.13 ----
 excel_data$`1.13` <- excel_data_raw$`1.13` %>%
-  rename_cols(2) %>%
+  rename_cols(1) %>%
   format()
 
 ## 1.14-1.15 ----
