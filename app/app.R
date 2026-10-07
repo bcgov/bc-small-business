@@ -112,7 +112,7 @@ ui <- function(req) {
                                                               highlight_2.2,
                                                               actionButton("explore5", "Explore further", icon = icon("user"), class = "home-tab-btn"))),
                                                           box(
-                                                            title = list(icon = icon("truck"), "Small business export value growth"),
+                                                            title = list(icon = icon("truck"), "Small business value of exports growth"),
                                                             width = 4,
                                                             div(
                                                               style = "margin-bottom:43px",
@@ -910,7 +910,7 @@ server <- function(input, output, session) {
   # plot2.03 ----
   ## Figure 2.3: Share of employment by establishment size
   output$plot2.03 <- output$plot2.03_s <- renderPlotly({
-    ## pull total employement from 2.02
+    ## pull total employment from 2.02
     total <- data_new %>%
       filter(Topic_id == "2.02" & Category == "Total") %>%
       filter(Variable == max(Variable)) %>%
@@ -919,7 +919,7 @@ server <- function(input, output, session) {
 
     plot_data <- data_new %>%
       filter(Topic_id == "2.03" & str_detect(Variable, "Per cent")) %>%
-      mutate(Value = as.numeric(Value),
+      mutate(Value = as.numeric(Value) %>% round_half_up(digits = 3),
              Label = paste0(Category, ": ", percent(Value)),
              y_Category = fct_inorder(Category),
              color_Category = y_Category)
